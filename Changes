@@ -1,5 +1,11 @@
 Revision history for PDL-ML-Engine-LibTorch
 
+0.017  2026-12-21
+        - Align C++ bridge dtype enum with PDL-ordered dtypes (0..9), reject PDL_IND, and wire Tensor::to_dtype() to native LibTorch .to(ScalarType).
+        - Add PDL::ML::NDArray::Backend::LibTorch driver and LoRA save/load support.
+        - Guard pdl_torch_has_cuda/has_mps against LibTorch 2.12 c10::Error and link -ltorch_cuda with --no-as-needed.
+        - Update MANIFEST and CUDA build documentation.
+
 0.016  2026-12-19
         - Add PDL::ML::Engine::LibTorch::Tensor, autograd, AdamW optimizer, and LoRA adapter support.
 
